@@ -1,0 +1,6 @@
+[
+  { "name": "1-title.jpg", "query": "?shot=title&seed=7" },
+  { "name": "2-reef-start.jpg", "query": "?shot=start&level=0&seed=7" },
+  { "name": "3-festival-play.jpg", "query": "?shot=play&level=1&seed=7" },
+  { "name": "4-tea-victory.jpg", "query": "?shot=victory&level=2&seed=7" }
+]
