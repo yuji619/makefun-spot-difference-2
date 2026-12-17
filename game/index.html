@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coral Cove Twins — Spot the Difference</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-side hud-left">
+      <div id="level-name">Coral Cove Twins</div>
+      <div id="score-line">Score <b id="score">0</b> <span id="combo"></span></div>
+    </div>
+    <div id="counter" aria-live="polite"><span id="counter-num">8</span><span id="counter-word">LEFT</span></div>
+    <div class="hud-side hud-right">
+      <div id="timer-wrap"><span id="timer">2:30</span></div>
+      <div class="hud-buttons">
+        <button id="btn-hint" type="button" title="Hint (H)">💡 <span id="hints-left">3</span></button>
+        <button id="btn-pause" type="button" title="Pause (P)">⏸</button>
+        <button id="btn-mute" type="button" title="Mute (M)">🔊</button>
+        <button id="btn-menu" type="button" title="Menu (Esc)">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section class="panel" id="panel-left" aria-label="Left picture">
+      <div class="scene"></div>
+      <svg class="overlay" viewBox="0 0 640 480" preserveAspectRatio="none"></svg>
+      <div class="panel-tag">LEFT</div>
+    </section>
+    <section class="panel" id="panel-right" aria-label="Right picture">
+      <div class="scene"></div>
+      <svg class="overlay" viewBox="0 0 640 480" preserveAspectRatio="none"></svg>
+      <div class="panel-tag">RIGHT</div>
+    </section>
+
+    <div id="title-screen" class="sheet">
+      <div class="title-card">
+        <h1>Coral Cove <span>Twins</span></h1>
+        <p class="tagline">Two pictures, almost twins. Ring every sneaky difference — in either picture — before the clock runs out!</p>
+        <div id="level-cards"></div>
+        <div class="difficulty-row" role="group" aria-label="Difficulty">
+          <button type="button" data-diff="cozy">🌸 Cozy</button>
+          <button type="button" data-diff="standard">⭐ Standard</button>
+          <button type="button" data-diff="sharp">🔥 Sharp</button>
+        </div>
+        <button id="btn-play" type="button">▶ Play</button>
+        <p class="howto">Click either picture to ring a difference · Wrong clicks cost 5 seconds<br>
+        Arrow keys + Space aim the ring · Tab swaps picture · H hint · P pause · M mute</p>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="sheet hidden">
+      <div class="card">
+        <h2>Paused</h2>
+        <p>The twins are holding still for you.</p>
+        <button id="btn-resume" type="button">▶ Keep hunting</button>
+        <button id="btn-restart-pause" type="button" class="ghost">↻ Restart scene</button>
+        <button id="btn-menu-pause" type="button" class="ghost">☰ Menu</button>
+      </div>
+    </div>
+
+    <div id="end-screen" class="sheet hidden">
+      <div class="card">
+        <h2 id="end-title">Scene complete!</h2>
+        <div id="end-stars">★★★</div>
+        <p id="end-summary"></p>
+        <ul id="end-list"></ul>
+        <div class="end-buttons">
+          <button id="btn-next" type="button">Next scene ▶</button>
+          <button id="btn-replay" type="button" class="ghost">↻ Replay</button>
+          <button id="btn-menu-end" type="button" class="ghost">☰ Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+  </main>
+
+  <footer id="statusbar">
+    <div id="dots" aria-label="Progress"></div>
+    <div id="message">Pick a scene and press Play!</div>
+    <div id="keys">Click either twin · H hint · Arrows + Space · P pause</div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
